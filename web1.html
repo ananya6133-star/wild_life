@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wildlife Sanctuaries</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        // Simple display function: show the requested section, hide others
+        function display(targetId) {
+            if (!targetId) return;
+            if (targetId.startsWith('#')) targetId = targetId.slice(1);
+
+            const sections = document.querySelectorAll('[id^="section"]');
+            sections.forEach(s => {
+                if (s.id === targetId) {
+                    s.style.display = '';
+                } else {
+                    s.style.display = 'none';
+                }
+            });
+
+            const el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Initialize: hide all sections except the home one
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('[id^="section"]');
+            sections.forEach(s => {
+                if (s.id !== 'sectionhome') s.style.display = 'none';
+            });
+        });
+    </script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+</head>
+
+
+<body>
+    <div id="sectionhome">
+        <nav class="navbar navbar-expand-lg navbar-dark bgc">
+            <a class="navbar-brand" href="#" onclick="display('sectionhome')">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTk4_PdF-V-KMkizXEZpSkMv-oyr7UZ0V9DFANoj4yzRySbMDCS" class="navbar-image" alt="" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link" href="#" onclick="display('sectionhome')">
+                        Home
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectionabout')">
+                        About Sanctuaries
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectionabout')">
+                        Most Visited
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectioncontact')">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="banner-section-bg-container d-flex justify-content-center flex-column">
+            <div class="text-center">
+                <h1 class="banner-heading mb-3">Explore India's<br />Wild Treasures</h1>
+                <p class="banner-caption mb-4">
+                    Discover breathtaking wildlife sanctuaries, witness majestic creatures
+                    in their natural habitat, and create unforgettable memories.
+                </p>
+                <button class="custom-button btn btn-success" onclick="display('sectionabout')">Explore More</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sectionabout">
+        <nav class="navbar navbar-expand-lg navbar-dark bgc">
+            <a class="navbar-brand" href="#" onclick="display('sectionhome')">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTk4_PdF-V-KMkizXEZpSkMv-oyr7UZ0V9DFANoj4yzRySbMDCS" class="navbar-image" alt="" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link" href="#" onclick="display('sectionhome')">
+                        Home
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectionabout')">
+                        About Sanctuaries
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectionabout')">
+                        Most Visited
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectioncontact')">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <div class="container-fluid bg">
+            <div class="row">
+                <!-- Removed duplicate navbar here -->
+
+                <div class="col-12 text2">
+                    <h1 class="mh">Discover Wildlife Sanctuaries</h1>
+                    <p class="mhp">
+                        Explore India's most magnificent wildlife sanctuaries, each offering
+                        <br /> unique experiences and incredible biodiversity.
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/corbett-card-B2CWP6p4.jpg" alt="" height="200" width="330" class="img" />
+                        <div class="m-4">
+                            <h3 class="text">Jim Corbett National Park</h3>
+                            <p>Nainital, Uttarakhand</p>
+                            <p>India's oldest national park, famous for its Bengal tigers and rich biodiversity.</p>
+                            <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                            <button class="btn btn1 mb-4" onclick="display('sectionview')">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/kaziranga-card-DbcOOA0a.jpg" alt="" height="200" width="330" class="img" />
+                        <div class="m-4">
+                            <h3 class="text">Kaziranga National Park</h3>
+                            <p>Golaghat, Assam</p>
+                            <p> home to two-thirds of the world's one-horned rhinoceros.</p>
+                            <p><span>One-horned Rhinoceros</span><span> Bengal Tiger</span></p>
+                            <button class="btn btn1 mb-4 " onclick="display('sectionview1')">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" height="200" width="330" class="img" />
+                        <div class="m-4">
+                            <h3 class="text">Ranthambore National Park</h3>
+                            <p>Sawai Madhopur, Rajasthan</p>
+                            <p>Historic park with majestic tigers roaming among ancient fort ruins.</p>
+                            <p><span>Bengal Tiger</span><span> Leopard</span></p>
+                            <button class="btn btn1 mb-4" onclick="display('sectionview2')">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/periyar-card-BXMSOB0k.jpg" alt="" height="200" width="330" class="img" />
+                        <div class="m-4">
+                            <h3 class="text">Periyar Wildlife Sanctuary</h3>
+                            <p>Thekkady, Kerala</p>
+                            <p>Scenic sanctuary with a beautiful lake, elephants, and diverse wildlife.</p>
+                            <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                            <button class="btn btn1 mb-4" onclick="display('sectionview3')">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/bandhavgarh-card-h4FIJdwy.jpg" alt="" height="200" width="330" class="img" />
+                        <div class="m-4">
+                            <h3 class="text">Bandhavgarh National Park</h3>
+                            <p>Umaria, Madhya Pradesh</p>
+                            <p>Highest density of Bengal tigers and ancient caves with inscriptions.</p>
+                            <p><span>Bengal Tiger</span><span> Leopard</span></p>
+                            <button class="btn btn1 mb-4" onclick="display('sectionview4')">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/gir-card-BGWiIa9q.jpg" alt="" height="200" width="330" class="img" />
+                        <div class="m-4">
+                            <h3 class="text">Gir National Park</h3>
+                            <p>Sasan Gir, Gujarat</p>
+                            <p>Only natural habitat of the Asiatic Lion, a conservation success story.</p>
+                            <p><span>Asiatic Lion</span><span> Leopard</span></p>
+                            <button class="btn btn1 mb-4" onclick="display('sectionview5')">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW SECTIONS (you can edit text later) -->
+    <div id="sectionview">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display('sectionabout')">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2" />
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display('sectionbooknow')">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview1">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display('sectionabout')">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2" />
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display('sectionbooknow')">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview2">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display('sectionabout')">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2" />
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display('sectionbooknow')">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview3">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4 " onclick="display('sectionbooknow')">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2" />
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview4">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display('sectionabout')">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2" />
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display('sectionbooknow')">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview5">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display('sectionabout')">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2" />
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display('sectionbooknow')">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionbooknow">
+        <div class="container1">
+            <div>
+                <button class="btn btn4 cb" onclick="display('sectionabout')">Back</button>
+            </div>
+
+            <!-- LEFT CARD -->
+            <div class="left-box">
+                <h2>Kaziranga National Park</h2>
+                <p class="location">Golaghat, Assam</p>
+
+                <img src="https://wildhaven-explorer.lovable.app/assets/kaziranga-card-DbcOOA0a.jpg" alt="Kaziranga" class="main-img">
+
+                <h3>What's Included:</h3>
+                <ul class="included">
+                    <li>Jeep safari to spot rhinos</li>
+                    <li>Elephant safari at dawn</li>
+                    <li>Visit tea gardens nearby</li>
+                    <li>Bird watching (500+ species)</li>
+                </ul>
+
+                <p class="best-time"><span>Best Time:</span> November to April</p>
+            </div>
+
+            <!-- RIGHT FORM -->
+            <div class="right-box">
+                <h3>Book Your Visit</h3>
+                <p>Fill in your details to complete the booking</p>
+
+                <form>
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Enter your full name" required>
+
+                    <label>Email Address *</label>
+                    <input type="email" placeholder="your.email@example.com" required>
+
+                    <label>Phone Number *</label>
+                    <input type="text" placeholder="+91 XXXXX XXXXX" required>
+
+                    <label>Number of People *</label>
+                    <input type="number" value="1" min="1" required>
+
+                    <label>Visit Date *</label>
+                    <input type="date" required>
+
+                    <button class="btn6">Confirm Booking</button>
+
+                    <p class="terms">By booking, you agree to our terms and conditions</p>
+                </form>
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div id="sectioncontact" class="boby">
+        <nav class="navbar navbar-expand-lg navbar-dark bgc">
+            <a class="navbar-brand" href="#" onclick="display('sectionhome')">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTk4_PdF-V-KMkizXEZpSkMv-oyr7UZ0V9DFANoj4yzRySbMDCS" class="navbar-image" alt="" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link" href="#" onclick="display('sectionhome')">
+                        Home
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectionabout')">
+                        About Sanctuaries
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectionabout')">
+                        Most Visited
+                    </a>
+                    <a class="nav-link" href="#" onclick="display('sectioncontact')">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <div class="contact-container">
+            <div class="form-section">
+                <h2>Send us a Message</h2>
+                <p>Fill out the form below and we'll respond within 24 hours</p>
+
+                <div>
+                    <div>Name *</div>
+                    <input type="text" class="input-box" placeholder="Your name">
+
+                    <div>Email *</div>
+                    <input type="email" class="input-box" placeholder="your.email@example.com">
+
+                    <div>Message *</div>
+                    <textarea class="textarea-box" placeholder="Tell us how we can help..."></textarea>
+
+                    <button class="btn contact-btn">Send Message</button>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="card">
+                    <h2>Contact Information</h2>
+                    <p><span class="sp">Email</span><br>info@wildlifesanctuaries.in</p>
+                    <p><span class="sp">Phone</span><br>+91 1800 XXX XXXX</p>
+                    <p><span class="sp">Office</span><br>New Delhi, India</p>
+                </div>
+
+                <div class="card">
+                    <h2>Working Hours</h2>
+                    <p><span class="sp">Monday - Friday:</span> 9:00 AM - 6:00 PM</p>
+                    <p><span class="sp">Saturday:</span> 10:00 AM - 4:00 PM</p>
+                    <p><span class="sp">Sunday:</span> Closed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+</body>
+
+</html>
